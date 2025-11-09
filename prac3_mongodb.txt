@@ -1,0 +1,79 @@
+how to install mongodb: 
+
+sudo apt update
+
+sudo apt install -y mongodb
+sudo apt install -y mongosh
+
+sudo systemctl start mongodb
+sudo systemctl enable mongodb
+
+mongosh
+-------------------
+database: 
+use college
+
+1. CRUD operations:
+> C-CREATE:
+db.students.insertMany([
+  { name: "Riya", marks: 85, dept: "Computer" },
+  { name: "Amit", marks: 78, dept: "IT" },
+  { name: "Sonal", marks: 90, dept: "Mechanical" },
+  { name: "Karan", marks: 60, dept: "Computer" },
+  { name: "Megha", marks: 88, dept: "Civil" }
+])
+
+> R-READ:
+db.students.find()
+
+> U-UPDATE:
+db.students.updateOne(
+  { name: "Riya" },
+  { $set: { marks: 92 } }
+)
+
+> D-DELETE:
+db.students.deleteOne({ name: "Karan" })
+
+---------------------------
+2. SAVE() method:
+> INSERT using SAVE():
+db.students.insertOne({
+  name: "Arjun",
+  marks: 75,
+  dept: "IT"
+})
+
+
+> UPDATE using SAVE():
+db.students.findOne({ name: "Arjun" })
+
+> REPLACE using SAVE():
+db.students.replaceOne(
+  { name: "Arjun" },
+  { name: "Arjun Sharma", marks: 80, dept: "IT" }
+)
+
+-----------------------------
+3. logical operators:
+> $and:
+db.students.find({
+  $and: [
+    { dept: "Computer" },
+    { marks: { $gt: 80 } }
+  ]
+})
+
+> $or:
+db.students.find({
+  $or: [
+    { dept: "IT" },
+    { marks: { $gt: 90 } }
+  ]
+})
+
+> $not:
+db.students.find({
+  marks: { $not: { $gt: 80 } }
+})
+

@@ -1,0 +1,111 @@
+1. install MySQL connector:
+pip install mysql-connector-python
+
+-----------------------
+
+CREATE DATABASE college;
+USE college;
+
+----------------------------
+do below code by creating a py file, paste th code in it then run 
+
+2. code: 
+
+# -------------------------------
+# CONNECT TO MYSQL DATABASE
+# -------------------------------
+con = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="yourpassword",
+    database="college"
+)
+
+cursor = con.cursor()
+
+# -------------------------------
+# CREATE TABLE (Run Only Once)
+# -------------------------------
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS student(
+    roll INT PRIMARY KEY,
+    name VARCHAR(50),
+    marks INT
+)
+""")
+
+# -------------------------------
+# FUNCTIONS FOR CRUD OPERATIONS
+# -------------------------------
+
+def add_student():
+    r = int(input("Enter Roll No: "))
+    n = input("Enter Name: ")
+    m = int(input("Enter Marks: "))
+    query = "INSERT INTO student VALUES (%s, %s, %s)"
+    values = (r, n, m)
+    cursor.execute(query, values)
+    con.commit()
+    print("Record Added Successfully!")
+
+
+def view_students():
+    cursor.execute("SELECT * FROM student")
+    rows = cursor.fetchall()
+    print("\n--- Student Records ---")
+    for row in rows:
+        print(row)
+
+
+def edit_student():
+    r = int(input("Enter Roll No to Update: "))
+    new_marks = int(input("Enter New Marks: "))
+    query = "UPDATE student SET marks=%s WHERE roll=%s"
+    values = (new_marks, r)
+    cursor.execute(query, values)
+    con.commit()
+    print("Record Updated Successfully!")
+
+
+def delete_student():
+    r = int(input("Enter Roll No to Delete: "))
+    query = "DELETE FROM student WHERE roll=%s"
+    cursor.execute(query, (r,))
+    con.commit()
+    print("Record Deleted Successfully!")
+
+
+# -------------------------------
+# MENU-DRIVEN FRONT END
+# -------------------------------
+while True:
+    print("\n1. Add Record")
+    print("2. View Records")
+    print("3. Edit Record")
+    print("4. Delete Record")
+    print("5. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        add_student()
+    elif choice == 2:
+        view_students()
+    elif choice == 3:
+        edit_student()
+    elif choice == 4:
+        delete_student()
+    elif choice == 5:
+        break
+    else:
+        print("Invalid Choice!!")
+
+# Close connection
+con.close()
+
+---------------------------------
+
+
+
+3. how to run: 
+py "file_name.py"
